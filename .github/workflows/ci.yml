@@ -5,34 +5,33 @@ on :
    branches : [main]
 
 jobs :
-
    backend:
-   runs-on: ubuntu-latest
-   steps :
-    - uses: actions/checkout@v4
-    - uses: actions/setup-node@v4
-      with:
-      node-version: "22"
-    - name: Install dependencies
-    - run: npm install
-      working-directory: BloodbankPortal 2
-    - name : Check server
-      run : node --check server.js
-      working-directory: BloodbankPortal 2
+    runs-on: ubuntu-latest
+    steps :
+        - uses: actions/checkout@v4
+        - uses: actions/setup-node@v4
+          with:
+          node-version: "22"
+        - name: Install dependencies
+        - run: npm install
+          working-directory: BloodbankPortal 2
+        - name : Check server
+          run : node --check server.js
+          working-directory: BloodbankPortal 2
 
    frontend :
-     runs-on: ubuntu-latest
-     steps:
-     - uses:  actions/checkout@v4
-     - uses: actions/setup-node@v4
-       with:
-         node-version: "22"
-     - name : Install frontend
-       run : npm install
-       working-directory: BloodbankPortal 2/client
-     - name : Build frontend
-       run: npm run build
-       working-directory : BloodbankPortal 2/client
+        runs-on: ubuntu-latest
+        steps:
+        - uses:  actions/checkout@v4
+        - uses: actions/setup-node@v4
+          with:
+            node-version: "22"
+        - name : Install frontend
+          run : npm install
+          working-directory: BloodbankPortal 2/client
+        - name: Build frontend
+          run: npm run build
+          working-directory : BloodbankPortal 2/client
 
 
 
