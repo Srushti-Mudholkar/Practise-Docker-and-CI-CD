@@ -14,10 +14,10 @@ jobs :
             node-version: "22"
         - name: Install dependencies
           run: npm install
-          working-directory: "BloodbankPortal 2"
+          working-directory: "BloodBankPortal 2"
         - name : Check server
           run : node --check server.js
-          working-directory: "BloodbankPortal 2"
+          working-directory: "BloodBankPortal 2"
 
    frontend :
         runs-on: ubuntu-latest
@@ -28,10 +28,10 @@ jobs :
             node-version: "22"
         - name : Install frontend
           run : npm install
-          working-directory: BloodbankPortal 2/client
+          working-directory: BloodBankPortal 2/client
         - name: Build frontend
           run: npm run build
-          working-directory : BloodbankPortal 2/client
+          working-directory : BloodBankPortal 2/client
 
 
 
