@@ -1,0 +1,35 @@
+services :
+
+   mongodb :
+     image : mongo:7
+     ports :
+         - "27018:27017"
+     container_name: bloodcare-db
+     volumes :
+           - mongo-data:/data/db
+
+   backend :
+       build : .
+       ports : 
+           - "8080:8080"
+       container_name: bloodcare-backend
+       depends_on :
+            - mongodb
+       environment :
+             - MONGO_URL=mongodb://mongodb:27017/Invention
+
+   frontend :
+        build : ./client
+        container_name: bloodcare-frontend
+        ports :
+              - "5173:80"
+        depends_on:
+              - backend
+
+volumes :
+   mongo-data:
+
+
+    
+
+      
