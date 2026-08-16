@@ -1,18 +1,38 @@
-name : Bloobank 2
+name : Bloodbank 2
 
-on : push to main
+on : 
+  push : 
+   branches : [main]
 
-jobs : 
-    backend job :
-       checkout -> 
-       setup node -> 
-       npm install -> 
-       node --check server.jobs
+jobs :
 
-    frontend job :
-        checkout ->
-        setup node ->
-        npm install ->
-        npm run build -> .
+   backend :
+   runs - on: ubuntu-latest
+   steps :
+    - uses: actions/checkout@v4
+    - uses: actions/setup-node@v4
+      with:
+      node-version: "22"
+    - name: Install dependencies
+    - run: npm install
+      working-directory: BloodbankPortal 2
+    - name : Check server
+      run : node --check server.js
+      working-directory: BloodbankPortal 2
 
-WRKDIR -> 
+   frontend :
+     runs-on: ubuntu-latest
+     steps:
+     - uses:  actions/checkout@v4
+     - uses: actions/setup-node@v4
+       with:
+         node-version: "22"
+     - name : Install frontend
+       run : npm install
+       working-directory: BloodbankPortal 2/client
+     - name : Build frontend
+       run: npm run build
+       working directory : BloodbankPortal 2/client
+
+
+
