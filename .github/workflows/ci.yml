@@ -6,8 +6,8 @@ on :
 
 jobs :
 
-   backend :
-   runs - on: ubuntu-latest
+   backend:
+   runs-on: ubuntu-latest
    steps :
     - uses: actions/checkout@v4
     - uses: actions/setup-node@v4
@@ -32,7 +32,7 @@ jobs :
        working-directory: BloodbankPortal 2/client
      - name : Build frontend
        run: npm run build
-       working directory : BloodbankPortal 2/client
+       working-directory : BloodbankPortal 2/client
 
 
 
