@@ -1,0 +1,18 @@
+name : Bloobank 2
+
+on : push to main
+
+jobs : 
+    backend job :
+       checkout -> 
+       setup node -> 
+       npm install -> 
+       node --check server.jobs
+
+    frontend job :
+        checkout ->
+        setup node ->
+        npm install ->
+        npm run build -> .
+
+WRKDIR -> 
